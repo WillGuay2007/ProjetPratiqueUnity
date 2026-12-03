@@ -10,7 +10,10 @@ public class AudioController : MonoBehaviour
         PlayerDash,
         BirdFlyAway,
         GravitySwap,
-        PlayerDeath
+        PlayerDeath,
+        ButtonHover,
+        ButtonDown,
+        ButtonUp,
     }
 
     [System.Serializable]
