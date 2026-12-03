@@ -7,6 +7,7 @@ public class PlayerCheckpointController : MonoBehaviour, ISpawnProvider
     private int m_currentCheckpointIndex = 0;
 
     [SerializeField] private MonoBehaviour m_notificationService;
+    [SerializeField] private bool m_isDebug;
     private INotificationService NotificationService => m_notificationService as INotificationService;
 
     private void Awake() => m_checkpointSpawn = transform.position;
@@ -51,11 +52,13 @@ public class PlayerCheckpointController : MonoBehaviour, ISpawnProvider
 
     private bool IsCheckpointSkipped(PlayerCheckpoint checkpoint)
     {
+        if (m_isDebug) return !(m_currentCheckpointIndex < checkpoint.CheckpointIndex);
         return checkpoint.CheckpointIndex > m_currentCheckpointIndex + 1;
     }
 
     private bool IsNextCheckpoint(PlayerCheckpoint checkpoint)
     {
+        if (m_isDebug) return m_currentCheckpointIndex < checkpoint.CheckpointIndex; //Pour quand je drag le joueur (donc d'un sens il skip les checkpoints)
         return checkpoint.CheckpointIndex - 1 == m_currentCheckpointIndex;
     }
 }
