@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_dialogueLines:
   - text: Welcome to your first dash!
-    strategyType: 0
+    style: 0
   - text: It might look scary...
-    strategyType: 2
+    style: 1
   - text: But trust me, it's easier than it looks.
-    strategyType: 0
+    style: 0
   - text: 'Here is the input: (D+W), Jump then shift.'
-    strategyType: 0
+    style: 0
   - text: Once you land on the platform, simply dash horizontaly!
-    strategyType: 0
+    style: 0

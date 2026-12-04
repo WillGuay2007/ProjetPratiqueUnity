@@ -7,6 +7,8 @@ public class NormalDialogueStrategy : MonoBehaviour, IDialogueDisplayStrategy
     private const float SHAKE_AMPLITUDE = 5f;
     private TypeWriterEffect m_typeWriterEffect;
 
+    public DialogueStyle Style => DialogueStyle.Normal;
+
     private void Awake() => m_typeWriterEffect = GetComponent<TypeWriterEffect>();
 
     public IEnumerator DisplayDialogue(DialogueWindow window, string textToDisplay)

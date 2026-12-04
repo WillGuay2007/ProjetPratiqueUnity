@@ -1,12 +1,12 @@
 using UnityEngine;
 
+public enum DialogueStyle { Normal, Fear }
 
 [System.Serializable]
 public class DialogueLine
 {
     [TextArea] public string text;
-    [SerializeField, Interface(typeof(IDialogueDisplayStrategy))]
-    public UnityEngine.Object displayStrategy = null;
+    public DialogueStyle style;
 }
 
 [CreateAssetMenu(menuName = "Dialogue/DialogueObject")]

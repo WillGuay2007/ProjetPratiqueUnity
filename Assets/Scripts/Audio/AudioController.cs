@@ -62,10 +62,7 @@ public class AudioController : MonoBehaviour
 
     public void PlaySound(Sounds sound)
     {
-        if (m_sounds.ContainsKey(sound))
-        {
-            m_soundSource.PlayOneShot(m_sounds[sound]);
-        }
+        if (m_sounds.ContainsKey(sound)) m_soundSource.PlayOneShot(m_sounds[sound]);
     }
 
     public void SetMusicVolume(float volume)

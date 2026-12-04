@@ -5,6 +5,9 @@ public class FearDialogueStrategy : MonoBehaviour, IDialogueDisplayStrategy
 {
     private TypeWriterEffect m_typeWriterEffect;
     private TextShakeEffect m_textShakeEffect;
+
+    public DialogueStyle Style => DialogueStyle.Fear;
+
     private void Awake()
     {
         m_textShakeEffect = GetComponent<TextShakeEffect>();

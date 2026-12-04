@@ -14,16 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_dialogueLines:
   - text: Hello! Welcome to the game!
-    displayStrategy:
-      rid: -2
+    style: 0
   - text: The goal is simple...
-    displayStrategy:
-      rid: -2
+    style: 0
   - text: Just don't die...
-    displayStrategy:
-      rid: -2
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
+    style: 1

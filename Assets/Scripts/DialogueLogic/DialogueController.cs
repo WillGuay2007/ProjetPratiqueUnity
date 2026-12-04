@@ -1,32 +1,22 @@
 using System.Collections;
 using UnityEngine;
 using TMPro;
+using System.Collections.Generic;
+using System.Linq;
 
 public class DialogueController : MonoBehaviour
 {
     [SerializeField] private PlayerController m_playerController;
     [SerializeField] DialogueWindow m_dialogueWindow;
-    [SerializeField] private MonoBehaviour m_defaultDialogueStrategy;
+    [SerializeField] private MonoBehaviour[] m_strategies;
 
-    #region Dialogue strategies
-    [Header("Dialogue strategies")]
-    [SerializeField] private MonoBehaviour m_normalStrategy;
-    [SerializeField] private MonoBehaviour m_fearStrategy;
-    #endregion
-    private IDialogueDisplayStrategy DefaultDialogueStrategy => m_defaultDialogueStrategy as IDialogueDisplayStrategy;
+    private Dictionary<DialogueStyle, IDialogueDisplayStrategy> m_strategyByStyle;
 
-    private void Start()
-    {
-        EndDialogue();
-    }
+    private void Awake() => m_strategyByStyle = m_strategies.Cast<IDialogueDisplayStrategy>().ToDictionary(strategy => strategy.Style);
+    private void Start() => EndDialogue();
 
     public Coroutine ShowDialogue(DialogueObject dialogueObject)
     {
-        if (DefaultDialogueStrategy == null)
-        {
-            Debug.LogError("Default dialogue strategy is null.");
-            return null;
-        }
         m_playerController.GravityController.SetPhysics(false);
         m_playerController.InputController.SetInputEnabled(false);
         HUDController.Instance.OpenWindow(m_dialogueWindow);
@@ -36,11 +26,8 @@ public class DialogueController : MonoBehaviour
     private IEnumerator StepThroughDialogue(DialogueObject dialogueObject)
     {
         foreach (DialogueLine line in dialogueObject.DialogueLines)
-        {
-            IDialogueDisplayStrategy strategy = DefaultDialogueStrategy;
-            if (line.displayStrategy != null) strategy = (IDialogueDisplayStrategy)line.displayStrategy;
-            yield return m_dialogueWindow.SetText(line.text, strategy);
-        }
+            yield return m_dialogueWindow.SetText(line.text, m_strategyByStyle[line.style]);
+
         EndDialogue();
     }
 
