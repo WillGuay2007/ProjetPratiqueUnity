@@ -5,7 +5,7 @@ public class MainMenuHUD : MonoBehaviour
 {
     public void Play()
     {
-        AudioController.Instance.PlayDefaultMusic();
         SceneManager.LoadScene("Game");
+        AudioController.Instance.PlayDefaultMusic();
     }
 }

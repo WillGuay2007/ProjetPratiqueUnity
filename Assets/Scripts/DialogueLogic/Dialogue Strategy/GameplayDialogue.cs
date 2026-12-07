@@ -2,15 +2,5 @@ using UnityEngine;
 
 public class GameplayDialogue : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    //Dans le future, ca va etre un dialogue que tu vois (genre dans le tutorial) en jouant
 }

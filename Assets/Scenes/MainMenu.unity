@@ -759,7 +759,13 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 22e8360c9a9e4e64a8c30fb805b9b1ac, type: 3}
   - sound: 7
     clip: {fileID: 8300000, guid: f7589c420472cd24ba1681f0654e722a, type: 3}
-  m_defaultMusic: {fileID: 8300000, guid: 3e9c3b10ea16a2145976dac80267e335, type: 3}
+  - sound: 8
+    clip: {fileID: 8300000, guid: bb70a0714a5b80742858019c0d020efd, type: 3}
+  - sound: 10
+    clip: {fileID: 8300000, guid: fb839141c5a998b40b41e627801a4de5, type: 3}
+  - sound: 9
+    clip: {fileID: 8300000, guid: fdb444b03abd59e409675591472ea52e, type: 3}
+  m_defaultMusic: {fileID: 8300000, guid: 56a5c84c564f26640ac3a5dc6247ae22, type: 3}
 --- !u!4 &106115748
 Transform:
   m_ObjectHideFlags: 0

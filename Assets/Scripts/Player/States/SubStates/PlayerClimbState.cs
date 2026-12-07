@@ -69,8 +69,10 @@ public class PlayerClimbState : PlayerTouchWallState
 
     private void ApplyBoostVelocity()
     {
+        AudioController.Instance.PlaySound(AudioController.Sounds.WallBoost, 0.2f);
         player.InputController.IgnoreJumpInputForSeconds(0.1f); //Je veut que le buffer reste actif, dont au lieu de remove le jump input, je le delay. Si je l'ignore pas, il se trigger dès la prochaine frame.
         player.InputController.IgnoreGrabInputForSeconds(player.playerData.GrabInputDeactivationDelayAfterBounce);
+        stateMachine.inAirState.BlockWallJumpForSeconds(0.25f); //Sinon y'avais un bug que ca jumpais pareil.
         int originalFacing = player.DirectionController.facingXDirection;
         float boostMultiplier = (xInput != originalFacing)
             ? player.playerData.ClimbDownFaceAwayXBoostMultiplier

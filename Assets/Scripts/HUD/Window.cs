@@ -11,7 +11,6 @@ public class Window : MonoBehaviour
         //Chaque window doit être dans un canva. C'est ma convention.
         gameObject.GetComponentInParent<Canvas>().sortingOrder = m_layer;
         m_openScale = transform.localScale;
-        print(m_openScale);
     }
     public virtual void Show()
     {

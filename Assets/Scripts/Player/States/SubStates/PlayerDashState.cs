@@ -53,17 +53,10 @@ public class PlayerDashState : PlayerAbilityState
         m_jumpInput = player.InputController.JumpInput;
         player.DirectionController.ShouldFlipX(xInput);
         if (isAbilityDone) return;
-        m_elapsedTime += Time.deltaTime;
 
-        bool dashTimerEnded = m_elapsedTime > player.playerData.dashDuration;
         bool groundedDashRegainTimerReached = m_elapsedTime > player.playerData.regainDashAtDuration && m_hasRegainedDash == false;
 
-        if (dashTimerEnded)
-        {
-            isAbilityDone = true;
-            return;
-        }
-        else if (isGrounded)
+        if (isGrounded)
         {
             if (groundedDashRegainTimerReached)
             {
@@ -97,7 +90,14 @@ public class PlayerDashState : PlayerAbilityState
     public override void PhysicsUpdate()
     {
         base.PhysicsUpdate();
-        if (transitioned) return;
+        if (transitioned || isAbilityDone) return;
+
+        m_elapsedTime += Time.fixedDeltaTime;
+        if (m_elapsedTime >= player.playerData.dashDuration)
+        {
+            isAbilityDone = true;
+            return;
+        }
         SetDirectionVelocity();
     }
 

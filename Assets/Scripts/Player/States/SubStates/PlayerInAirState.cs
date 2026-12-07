@@ -13,6 +13,7 @@ public class PlayerInAirState : PlayerState
     private bool m_isFacingWall;
     private bool m_grabInput;
     private bool m_isTouchingWall;
+    private float m_wallJumpBlockedUntil;
     public PlayerInAirState(PlayerController playerController, PlayerStateMachine plrStateMachine, string animBool) : base(playerController, plrStateMachine, animBool)
     {
     }
@@ -59,7 +60,7 @@ public class PlayerInAirState : PlayerState
         {
             Transition(stateMachine.wallSlideState);
         }
-        else if (m_isTouchingWall && m_jumpInput)
+        else if (m_isTouchingWall && m_jumpInput && Time.time > m_wallJumpBlockedUntil)
         {
             player.InputController.UseJumpInput();
             int faceWallMultiplier = m_isFacingWall ? 1 : -1;
@@ -68,6 +69,7 @@ public class PlayerInAirState : PlayerState
         }
         else if (m_isGrounded && Mathf.Abs(player.RigidBody.linearVelocity.y) < 0.01f) //Abs parce que je dois considerer le gravity swap.
         {
+            AudioController.Instance.PlaySound(AudioController.Sounds.JumpLanding);
             Transition(stateMachine.moveState);
         }
         else if (m_jumpInput && stateMachine.jumpState.CanJump()) {
@@ -90,6 +92,8 @@ public class PlayerInAirState : PlayerState
             player.MovementController.AccelerateXVelocity(xInput * player.playerData.movementVelocity, player.playerData.airFrictionX);
         }
     }
+
+    public void BlockWallJumpForSeconds(float seconds) => m_wallJumpBlockedUntil = Time.time + seconds;
 
     private void CheckCoyoteTime()
     {

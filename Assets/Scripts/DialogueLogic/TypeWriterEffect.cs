@@ -26,12 +26,18 @@ public class TypeWriterEffect : MonoBehaviour
         textLabel.text = string.Empty;
         float t = 0;
         int charIndex = 0;
+        int oldCharIndex = 0;
         while (charIndex < textToType.Length)
         {
             if (m_isCancelled) break;
             t += Time.deltaTime * m_charactersPerSecond;
             charIndex = Mathf.Clamp(Mathf.FloorToInt(t), 0, textToType.Length);
             textLabel.text = textToType.Substring(0, charIndex);
+            if ((oldCharIndex + 2) < charIndex)
+            {
+                AudioController.Instance.PlaySound(AudioController.Sounds.DialogueLetter);
+                oldCharIndex = charIndex;
+            }
             yield return null;
         }
         textLabel.text = textToType;

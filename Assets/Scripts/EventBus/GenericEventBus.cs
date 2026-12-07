@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-//TODO: Make event bus static to avoid race conditions in awake.
-
 public class Subscription
 {
     private readonly Dictionary<Type, Action<IEvent>> eventDictionary;

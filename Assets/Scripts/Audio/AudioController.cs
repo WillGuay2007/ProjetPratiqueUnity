@@ -14,6 +14,9 @@ public class AudioController : MonoBehaviour
         ButtonHover,
         ButtonDown,
         ButtonUp,
+        JumpLanding,
+        WallBoost,
+        DialogueLetter,
     }
 
     [System.Serializable]
@@ -60,9 +63,9 @@ public class AudioController : MonoBehaviour
         PlayDefaultMusic();
     }
 
-    public void PlaySound(Sounds sound)
+    public void PlaySound(Sounds sound, float volume = 1f)
     {
-        if (m_sounds.ContainsKey(sound)) m_soundSource.PlayOneShot(m_sounds[sound]);
+        if (m_sounds.ContainsKey(sound)) m_soundSource.PlayOneShot(m_sounds[sound], volume);
     }
 
     public void SetMusicVolume(float volume)
