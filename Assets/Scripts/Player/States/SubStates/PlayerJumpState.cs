@@ -5,6 +5,7 @@ public class PlayerJumpState : PlayerAbilityState
 
     private int m_amountOfJumpsLeft;
     private float m_customJumpHeight = 0f;
+    private bool m_infiniteJumps = false;
 
     public PlayerJumpState(PlayerController playerController, PlayerStateMachine plrStateMachine, string animBool) : base(playerController, plrStateMachine, animBool)
     {
@@ -29,8 +30,11 @@ public class PlayerJumpState : PlayerAbilityState
         m_customJumpHeight = 0;
     }
 
+    public void ToggleInfiniteJumps() => m_infiniteJumps = !m_infiniteJumps;
+
     public bool CanJump()
     {
+        if (m_infiniteJumps) return true;
         return m_amountOfJumpsLeft > 0;
     }
 

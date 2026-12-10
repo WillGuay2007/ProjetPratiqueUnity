@@ -1,8 +1,10 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class FearDialogueStrategy : MonoBehaviour, IDialogueDisplayStrategy
 {
+    [SerializeField] private InputActionReference m_inputActionRef;
     private TypeWriterEffect m_typeWriterEffect;
     private TextShakeEffect m_textShakeEffect;
 
@@ -20,13 +22,13 @@ public class FearDialogueStrategy : MonoBehaviour, IDialogueDisplayStrategy
         yield return null;
         m_textShakeEffect.Run(window.TextLabel, 2f);
 
-        yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.E) || isFinished == true);
+        yield return new WaitUntil(() => m_inputActionRef.action.WasPressedThisFrame() || isFinished == true);
     
         if (!isFinished) m_typeWriterEffect.Cancel();
 
         yield return null;
 
-        yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.E));
+        yield return new WaitUntil(() => m_inputActionRef.action.WasPressedThisFrame());
         m_textShakeEffect.Stop();
     }
 }

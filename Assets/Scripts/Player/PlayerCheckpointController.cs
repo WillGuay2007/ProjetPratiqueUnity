@@ -5,15 +5,31 @@ public class PlayerCheckpointController : MonoBehaviour, ISpawnProvider
 {
     private Vector2 m_checkpointSpawn;
     private int m_currentCheckpointIndex = 0;
+    private PlayerCheckpoint[] m_checkpoints;
 
     [SerializeField] private MonoBehaviour m_notificationService;
     [SerializeField] private bool m_isDebug;
     private INotificationService NotificationService => m_notificationService as INotificationService;
 
-    private void Awake() => m_checkpointSpawn = transform.position;
+    private void Awake()
+    {
+        m_checkpointSpawn = transform.position;
+        m_checkpoints = FindObjectsByType<PlayerCheckpoint>(FindObjectsSortMode.None);
+    }
     public Vector2 ProvideSpawn()
     {
         return m_checkpointSpawn;
+    }
+
+    public void SkipToNextCheckpoint()
+    {
+        PlayerCheckpoint next = null;
+        foreach (var checkpoint in m_checkpoints) if (checkpoint.CheckpointIndex == m_currentCheckpointIndex + 1) next = checkpoint;
+        if (next == null) return;
+
+        HandleCheckpointReached(next);
+        transform.position = next.transform.position;
+        GetComponent<PlayerController>().MovementController.ResetVelocity();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
