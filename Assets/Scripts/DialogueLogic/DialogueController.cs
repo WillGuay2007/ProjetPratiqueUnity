@@ -17,7 +17,7 @@ public class DialogueController : MonoBehaviour
 
     public Coroutine ShowDialogue(DialogueObject dialogueObject)
     {
-        m_playerController.GravityController.SetPhysics(false);
+        m_playerController.MovementController.SetVelocity(new Vector2(0, 0));
         m_playerController.InputController.SetInputEnabled(false);
         HUDController.Instance.OpenWindow(m_dialogueWindow);
         return StartCoroutine(StepThroughDialogue(dialogueObject));

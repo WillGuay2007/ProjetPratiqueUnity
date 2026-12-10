@@ -32,6 +32,18 @@ public class PlayerCheckpointController : MonoBehaviour, ISpawnProvider
         GetComponent<PlayerController>().MovementController.ResetVelocity();
     }
 
+    public void Restart()
+    {
+        GetComponent<PlayerController>().MovementController.ResetVelocity();
+        m_currentCheckpointIndex = 1;
+        foreach (var checkpoint in m_checkpoints)
+        {
+            checkpoint.IsClaimed = false;
+            if (checkpoint.CheckpointIndex == 1) transform.position = checkpoint.transform.position;
+        }
+        
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (!collision.TryGetComponent<PlayerCheckpoint>(out PlayerCheckpoint checkpoint)) return;

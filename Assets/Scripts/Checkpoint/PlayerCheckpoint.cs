@@ -6,7 +6,7 @@ public class PlayerCheckpoint : MonoBehaviour
     [SerializeField] private int m_checkpointIndex;
     public Vector2 Position => transform.position;
     public int CheckpointIndex => m_checkpointIndex;
-    public bool IsClaimed { get; private set; }
+    public bool IsClaimed;
 
     public void Claim()
     {
