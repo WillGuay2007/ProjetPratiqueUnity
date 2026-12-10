@@ -1,7 +1,7 @@
 using UnityEngine;
 public class PlayerBoundsController : MonoBehaviour
 {
-    private const float DEFAULT_LIMIT = 400f;
+    private const float DEFAULT_LIMIT = 250f;
     private float m_upperLimit;
     private float m_lowerLimit;
     private PlayerDeathController m_deathController;
